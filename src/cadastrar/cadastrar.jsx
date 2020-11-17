@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button, Form, Jumbotron } from 'react-bootstrap';
 import { A } from 'hookrouter';
-import { GoPlus } from "react-icons/go";
+import { GoArrowLeft } from "react-icons/go";
 
 function Cadastrar() {
   return (
@@ -32,9 +32,17 @@ function Cadastrar() {
               Status:
             </Form.Label>
             <Form.Control as="select"
-             />
+            />
           </Form.Group>
         </Form>
+        <A href="/" className="btn btn-light">
+          <GoArrowLeft />
+              Voltar
+        </A>
+        &nbsp;
+        <Button variant="success" >
+          Cadastrar
+        </Button>
       </Jumbotron>
     </div>
   );
