@@ -31,8 +31,7 @@ function Cadastrar() {
             <Form.Label >
               Status:
             </Form.Label>
-            <Form.Control as="select"
-            />
+            <Form.Control as="select" style={{ width: 150 }} />
           </Form.Group>
         </Form>
         <A href="/" className="btn btn-light">
