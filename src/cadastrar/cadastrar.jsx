@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Button, Form, Jumbotron } from 'react-bootstrap';
-import { A } from 'hookrouter';
+import { navigate, A } from 'hookrouter';
 import { GoArrowLeft } from "react-icons/go";
 import Cliente from '../models/cliente.model';
 import Swal from 'sweetalert2';
-import axios from 'axios';
 
 function Cadastrar() {
 
@@ -12,6 +11,7 @@ function Cadastrar() {
   const [nome, setNome] = useState('');
   const [endereco, setEndereco] = useState('');
   const [telefone, setTelefone] = useState('');
+  const [dataNascimento, setDataNascimento] = useState('');
   const [status, setStatus] = useState('');
 
   function cadastrar(event) {
@@ -20,9 +20,13 @@ function Cadastrar() {
     if (event.currentTarget.checkValidity() === true) {
       const clienteDB = localStorage['clientes'];
       const clientes = clienteDB ? JSON.parse(clienteDB) : [];
-      clientes.push(new Cliente(new Date().getTime(), nome, endereco, telefone, status));
+      clientes.push(new Cliente(new Date().getTime(),
+        nome,
+        endereco,
+        telefone,
+        dataNascimento,
+        status));
       localStorage['clientes'] = JSON.stringify(clientes);
-
     }
     Swal.fire({
       position: 'center',
@@ -31,6 +35,11 @@ function Cadastrar() {
       showConfirmButton: false,
       timer: 1500
     })
+    handleFechar();
+  }
+
+  function handleFechar() {
+    navigate('/')
   }
 
   function handleTxtNome(event) {
@@ -45,6 +54,10 @@ function Cadastrar() {
     setTelefone(event.target.value);
   }
 
+  function handleTxtDataNascimento(event) {
+    setDataNascimento(event.target.value);
+  }
+
   function handleTxtStatus(event) {
     setStatus(event.target.value);
   }
@@ -53,7 +66,7 @@ function Cadastrar() {
     <div>
       <h1 className="text-center">CADASTRAR CLIENTE</h1>
       <Jumbotron>
-        <Form noValidate validated={formValidado} onSubmit={cadastrar}>
+        <Form validated={formValidado} onSubmit={cadastrar}>
           <Form.Group>
             <Form.Label >
               Nome:
@@ -87,20 +100,28 @@ function Cadastrar() {
           </Form.Group>
           <Form.Group>
             <Form.Label >
+              Data de Nascimento:
+            </Form.Label>
+            <Form.Control type="text"
+              placeholder="Digite a data de nascimento do cliente."
+              value={dataNascimento}
+              onChange={handleTxtDataNascimento}
+              maxLength="15"
+              required />
+          </Form.Group>
+          <Form.Group>
+            <Form.Label >
               Status:
             </Form.Label>
-            <Form.Control as="select"
-              style={{ width: 255 }}
+            <Form.Control type="text"
+              placeholder="Digite o status do cliente."
+              value={status}
               onChange={handleTxtStatus}
-              required>
-              <option disabled selected>Selecione o status do cliente.</option>
-              <option value={status}>Ativo</option>
-              <option value={status}>Inativo</option>
-              <option value={status}>Excluído</option>
-            </Form.Control>
+              maxLength="15"
+              required />
           </Form.Group>
           <A href="/" className="btn btn-light">
-            <GoArrowLeft />
+            <GoArrowLeft style={{ marginRight: 3 }} />
               Voltar
           </A>
           &nbsp;

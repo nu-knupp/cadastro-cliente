@@ -1,8 +1,9 @@
-export default function Cliente(id, nome, endereco, telefone, status) {
+export default function Cliente(id, nome, endereco, telefone, dataNascimento, status) {
     this.id = id;
     this.nome = nome;
     this.endereco = endereco;
     this.telefone = telefone;
+    this.dataNascimento = dataNascimento;
     this.status = status;
 
     return {
@@ -10,6 +11,7 @@ export default function Cliente(id, nome, endereco, telefone, status) {
         nome: nome,
         endereco: endereco,
         telefone: telefone,
+        dataNascimento: dataNascimento,
         status: status
     }
 }

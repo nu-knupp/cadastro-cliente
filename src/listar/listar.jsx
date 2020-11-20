@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { GoPlus, GoPencil } from "react-icons/go";
 import { Button, Table } from 'react-bootstrap';
 import { A } from 'hookrouter';
-import { GoPlus } from "react-icons/go";
-import ListarItemClientes from './listar-item-cliente';
+import Remover from '../remove/remover';
 
 function Listar() {
 
@@ -10,10 +10,17 @@ function Listar() {
   const [carregarClientes, setCarregarClientes] = useState(true);
 
   useEffect(() => {
+    const clientesDB = localStorage['clientes'];
+    let listaClientes = clientesDB ? JSON.parse(clientesDB) : [];
+    setClientes(listaClientes);
     if (carregarClientes) {
       setCarregarClientes(false);
     }
   }, [carregarClientes])
+
+  function handleEdit() {
+
+  }
 
   return (
     <div className="text-center">
@@ -21,12 +28,12 @@ function Listar() {
       <Table striped bordered hover responsive>
         <thead>
           <tr>
-            <th>#</th>
+            <th>Código</th>
             <th>Nome</th>
             <th>Endereço</th>
             <th>Telefone</th>
-            <th>Status</th>
             <th>Data de Nascimento</th>
+            <th>Status</th>
             <th>
               <A href="/cadastrar" className="btn btn-success btn-sm">
                 <GoPlus />
@@ -37,12 +44,31 @@ function Listar() {
           </tr>
         </thead>
         <tbody>
-          <ListarItemClientes
-            clientes={clientes}
-            recarregarClientes={setCarregarClientes} />
+          {clientes && clientes.map(cliente => {
+            return (
+              <tr key={cliente.id}>
+                <td>{cliente.id}</td>
+                <td>{cliente.nome}</td>
+                <td>{cliente.endereco}</td>
+                <td>{cliente.telefone}</td>
+                <td>{cliente.dataNascimento}</td>
+                <td>{cliente.status}</td>
+                <td>
+                  <Button className="btn btn-warning btn-sm"
+                    onClick={handleEdit}
+                    style={{ margin: 3 }}>
+                    <GoPencil />
+                  </Button>
+                  <Remover
+                    cliente={cliente}
+                    recarregarClientes={setCarregarClientes} />
+                </td>
+              </tr>
+            )
+          })}
         </tbody>
       </Table>
-    </div >
+    </div>
   );
 }
 
