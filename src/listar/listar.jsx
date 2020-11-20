@@ -1,9 +1,20 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button, Table } from 'react-bootstrap';
 import { A } from 'hookrouter';
 import { GoPlus } from "react-icons/go";
+import ListarItemClientes from './listar-item-cliente';
 
 function Listar() {
+
+  const [clientes, setClientes] = useState([]);
+  const [carregarClientes, setCarregarClientes] = useState(true);
+
+  useEffect(() => {
+    if (carregarClientes) {
+      setCarregarClientes(false);
+    }
+  }, [carregarClientes])
+
   return (
     <div className="text-center">
       <h1>CLIENTES</h1>
@@ -11,7 +22,6 @@ function Listar() {
         <thead>
           <tr>
             <th>#</th>
-            <th>Código</th>
             <th>Nome</th>
             <th>Endereço</th>
             <th>Telefone</th>
@@ -19,7 +29,7 @@ function Listar() {
             <th>Data de Nascimento</th>
             <th>
               <A href="/cadastrar" className="btn btn-success btn-sm">
-                <GoPlus /> 
+                <GoPlus />
                 &nbsp;
                   Incluir
               </A>
@@ -27,10 +37,12 @@ function Listar() {
           </tr>
         </thead>
         <tbody>
-
+          <ListarItemClientes
+            clientes={clientes}
+            recarregarClientes={setCarregarClientes} />
         </tbody>
       </Table>
-    </div>
+    </div >
   );
 }
 
