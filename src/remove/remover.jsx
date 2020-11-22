@@ -25,7 +25,7 @@ function Remover(props) {
                 console.log(clientes)
                 localStorage['clientes'] = JSON.stringify(clientes);
                 props.recarregarClientes(true);
-                Swal.fire('Removido com successo!')
+                Swal.fire('Removido com successo!', '', 'success')
             }
         }, []);
     }

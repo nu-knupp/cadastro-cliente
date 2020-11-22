@@ -92,9 +92,10 @@ function Cadastrar() {
               Telefone:
             </Form.Label>
             <Form.Control type="text"
-              placeholder="Digite o telefone do cliente."
+              placeholder="Ex.: (00) 00000-0000"
               value={telefone}
               onChange={handleTxtTelefone}
+              style={{ width: 252 }}
               maxLength="15"
               required />
           </Form.Group>
@@ -102,10 +103,10 @@ function Cadastrar() {
             <Form.Label >
               Data de Nascimento:
             </Form.Label>
-            <Form.Control type="text"
-              placeholder="Digite a data de nascimento do cliente."
+            <Form.Control type="date"
               value={dataNascimento}
               onChange={handleTxtDataNascimento}
+              style={{ width: 252 }}
               maxLength="15"
               required />
           </Form.Group>
@@ -113,12 +114,17 @@ function Cadastrar() {
             <Form.Label >
               Status:
             </Form.Label>
-            <Form.Control type="text"
-              placeholder="Digite o status do cliente."
+            <Form.Control as="select"
               value={status}
               onChange={handleTxtStatus}
               maxLength="15"
-              required />
+              required
+              style={{ width: 252 }} >
+              <option hidden>Selecione o status do cliente.</option>
+              <option>Ativo</option>
+              <option>Inativo</option>
+              <option>Excluído</option>
+            </Form.Control>
           </Form.Group>
           <A href="/" className="btn btn-light">
             <GoArrowLeft style={{ marginRight: 3 }} />
