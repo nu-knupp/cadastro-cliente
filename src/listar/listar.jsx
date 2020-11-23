@@ -54,11 +54,11 @@ function Listar() {
                 <td>{cliente.dataNascimento}</td>
                 <td>{cliente.status}</td>
                 <td>
-                  <Button className="btn btn-warning btn-sm"
+                  <A href={"/atualizar/" + cliente.id } className="btn btn-warning btn-sm"
                     onClick={handleEdit}
                     style={{ margin: 3 }}>
                     <GoPencil />
-                  </Button>
+                  </A>
                   <Remover
                     cliente={cliente}
                     recarregarClientes={setCarregarClientes} />
